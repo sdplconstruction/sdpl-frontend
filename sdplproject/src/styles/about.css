@@ -7,8 +7,8 @@
     min-height: 85vh; /* Prevents overflow, locks layout to one viewport page */
     padding: 60px 8%;
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 60px;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 48px;
     align-items: center;
     background: #ffffff;
     box-sizing: border-box;
@@ -34,6 +34,10 @@
     transform: scale(1.03);
 }
 
+.about-content {
+    min-width: 0;
+}
+
 /* Tag Container */
 .about-tag-container {
     margin-bottom: 12px;
@@ -52,13 +56,13 @@
 }
 
 .about-content h2 {
-    font-size: 38px; /* Slightly scaled down to stay balanced and compact */
-    line-height: 1.25;
+    font-size: 34px;
+    line-height: 1.22;
     color: #111111;
     margin-top: 0;
     margin-bottom: 16px;
     font-weight: 800;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.4px;
 }
 
 .about-text {
@@ -80,8 +84,8 @@
     background: #ffffff;
     border-radius: 12px;
     padding: 16px 14px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.02),
-                0 10px 20px rgba(0,0,0,0.04);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02),
+                0 10px 20px rgba(0, 0, 0, 0.04);
     border: 1px solid #f2f2f2;
     display: flex;
     flex-direction: column;
@@ -158,13 +162,19 @@
    MEDIA QUERIES (BREAKPOINTS & MOBILE OPTIMIZATION)
    ========================================================================== */
 
+@media (max-width: 1280px) {
+    .about-content h2 {
+        font-size: 30px;
+    }
+}
+
 @media (max-width: 1200px) {
     .about {
         padding: 50px 5%;
-        gap: 40px;
+        gap: 36px;
     }
     .about-content h2 {
-        font-size: 34px;
+        font-size: 28px;
     }
 }
 
@@ -176,6 +186,9 @@
     }
     .about-image {
         height: 320px;
+    }
+    .about-content h2 {
+        font-size: 32px;
     }
 }
 
@@ -209,7 +222,8 @@
         padding: 30px 4%;
     }
     .about-content h2 {
-        font-size: 26px;
+        font-size: 22px;
+        line-height: 1.28;
     }
     .about-btn {
         width: 100%;

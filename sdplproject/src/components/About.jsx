@@ -6,8 +6,8 @@ import { Link } from "react-router-dom";
 export default function About() {
   // Counter States
   const [years, setYears] = useState(0);
-  const [projects, setProjects] = useState(0);
-  const [clients, setClients] = useState(0);
+  const [completed, setCompleted] = useState(0);
+  const [ongoing, setOngoing] = useState(0);
 
   // Start animation only when visible
   const [startCounter, setStartCounter] = useState(false);
@@ -40,32 +40,40 @@ export default function About() {
   useEffect(() => {
     if (!startCounter) return;
 
-    const duration = 1800;
-    const interval = 20;
+    const targetYears = 3;
+    const targetCompleted = 4;
+    const targetOngoing = 5;
+
+    const duration = 1200;
+    const interval = 30;
     const totalSteps = duration / interval;
 
-    const yearsStep = 10 / totalSteps;
-    const projectsStep = 21 / totalSteps;
-    const clientsStep = 100 / totalSteps;
+    const yearsStep = targetYears / totalSteps;
+    const completedStep = targetCompleted / totalSteps;
+    const ongoingStep = targetOngoing / totalSteps;
 
     let y = 0;
-    let p = 0;
     let c = 0;
+    let o = 0;
 
     const timer = setInterval(() => {
       y += yearsStep;
-      p += projectsStep;
-      c += clientsStep;
+      c += completedStep;
+      o += ongoingStep;
 
-      const currentY = y >= 10 ? 10 : Math.floor(y);
-      const currentP = p >= 21 ? 21 : Math.floor(p);
-      const currentC = c >= 100 ? 100 : Math.floor(c);
+      const currentY = y >= targetYears ? targetYears : Math.ceil(y);
+      const currentC = c >= targetCompleted ? targetCompleted : Math.ceil(c);
+      const currentO = o >= targetOngoing ? targetOngoing : Math.ceil(o);
 
       setYears(currentY);
-      setProjects(currentP);
-      setClients(currentC);
+      setCompleted(currentC);
+      setOngoing(currentO);
 
-      if (currentY === 10 && currentP === 21 && currentC === 100) {
+      if (
+        currentY === targetYears &&
+        currentC === targetCompleted &&
+        currentO === targetOngoing
+      ) {
         clearInterval(timer);
       }
     }, interval);
@@ -81,19 +89,19 @@ export default function About() {
 
       <div className="about-content">
         <div className="about-tag-container">
-          <span className="about-tag">ABOUT SDPL</span>
+          <span className="about-tag">ABOUT SDPL CONSTRUCTION</span>
         </div>
 
         <h2>
-          Building Excellence,<br />
-          One Project at a Time.
+          Building Trust. Delivering Quality.
+          <br />
+          Creating the Future.
         </h2>
 
         <p className="about-text">
-          SDPL Constructions is one of Odisha's trusted builder with{" "}
-          <span className="about-highlight">10+ years of expertise</span>.
-          Powered by <span className="about-highlight-red">Subharambha</span>, we deliver superior residential,
-          commercial, and industrial projects with total transparency and timely execution.
+          SDPL Construction, a unit of{" "}
+          <span className="about-highlight-red">Subharambha Developers Pvt. Ltd.</span>, brings{" "}
+          <span className="about-highlight">3 years of industry experience</span> in residential and multi-storey construction, backed by in-house engineers, architects, and our own construction machinery.
         </p>
 
         <div className="about-stats">
@@ -103,20 +111,29 @@ export default function About() {
           </div>
 
           <div className="stat-card">
-            <h3>{projects}+</h3>
-            <span>Projects Delivered</span>
+            <h3>{completed}</h3>
+            <span>Projects Completed</span>
           </div>
 
-          {/* Added span-full-mobile so it takes full width across 2 columns */}
           <div className="stat-card span-full-mobile">
-            <h3>{clients}%</h3>
-            <span>Client Satisfaction</span>
+            <h3>{ongoing}</h3>
+            <span>Ongoing Projects</span>
           </div>
         </div>
 
         <Link to="/about" className="about-btn">
           <span>Know More</span>
-          <svg className="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            className="btn-arrow"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
