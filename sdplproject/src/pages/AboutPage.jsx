@@ -14,8 +14,8 @@ import {
 } from "react-icons/fa";
 import director1Img from "../assets/team/ManagingDirector1.jpeg";
 import director2Img from "../assets/team/ManagingDirector2.jpeg";
-import financedirectorImg from "../assets/team/FinanceDirector.jpeg";
-import procurementdirectorImg from "../assets/team/ProcurementDirector.jpeg";
+//import financedirectorImg from "../assets/team/FinanceDirector.jpeg";
+//import procurementdirectorImg from "../assets/team/ProcurementDirector.jpeg";
 // import salesheadImg from "../assets/team/SalesHead.jpeg";
 // import projectarchitectImg from "../assets/team/ProjectArchitect.jpeg";
 // import civilengineerImg from "../assets/team/CivilEngineer.jpeg";
@@ -29,15 +29,13 @@ export default function AboutPage() {
   const teamMembers = [
     { name: "Mr. Babaji Charan Mallick", designation: "Managing Director", image: director1Img },
     { name: "Mrs. Rajashree Swain", designation: "Managing Director", image: director2Img },
-    { name: "Mr. Sushant Mallick", designation: "CFO", image: financedirectorImg },
-    { name: "Mr. Muktikant Swain", designation: "COO", image: procurementdirectorImg },
+    // { name: "Mr. Sushant Mallick", designation: "CFO", image: financedirectorImg },
+    // { name: "Mr. Muktikant Swain", designation: "COO", image: procurementdirectorImg },
     // { name: "Mr. Jayant Kumar Rout", designation: "Sales Head", image: salesheadImg },
-    // { name: "Ar. Priyaranjan Behera", designation: "Chief Architect", image:projectarchitectImg },
-    // { name: "Er. Debasish Mohakud", designation: "Civil Engineer", image:civilengineerImg },
-    { name: "Mrs. Sasmita Nayak", designation: "Legal Advisor", image:null},
-     { name: "Er. Suryakumar", designation: "Sr. Engg.", image:null},
-
-
+    { name: "Ar. Prabin Panda", designation: "Chief Architect", image: null },
+    // { name: "Er. Debasish Mohakud", designation: "Civil Engineer", image: civilengineerImg },
+    { name: "Mrs. Sasmita Nayak", designation: "Legal Advisor", image: null },
+    { name: "Er. P Barik", designation: "Sr. Civil Engg.", image: null },
   ];
 
   return (
@@ -111,21 +109,21 @@ export default function AboutPage() {
           </div>
           <div className="team-grid">
             {/* 2. Filter here: only show members where designation is NOT "Managing Director" */}
-           {teamMembers
-           .filter((member) => member.designation !== "Managing Director")
-           .map((member, index) => (
-              <div key={index} className="team-card animate-fade-up" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="team-img-circle">
-                  {member.image ? (
-                    <img src={member.image} alt={member.name} />
-                  ) : (
-                    <span className="placeholder-avatar">👤</span>
-                  )}
+            {teamMembers
+              .filter((member) => member.designation !== "Managing Director")
+              .map((member, index) => (
+                <div key={index} className="team-card animate-fade-up" style={{ animationDelay: `${index * 0.1}s` }}>
+                  <div className="team-img-circle">
+                    {member.image ? (
+                      <img src={member.image} alt={member.name} />
+                    ) : (
+                      <span className="placeholder-avatar">👤</span>
+                    )}
+                  </div>
+                  <h4>{member.name}</h4>
+                  <span className="team-role">{member.designation}</span>
                 </div>
-                <h4>{member.name}</h4>
-                <span className="team-role">{member.designation}</span>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>
