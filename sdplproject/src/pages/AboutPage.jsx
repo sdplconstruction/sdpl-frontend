@@ -20,8 +20,6 @@ import procurementdirectorImg from "../assets/Team/ProcurementDirector.jpeg";
 import adminimg from "../assets/Team/Admin.jpeg";
 //import director1Img from "../assets/team/ManagingDirector1.jpeg";
 //import director2Img from "../assets/team/ManagingDirector2.jpeg";
-import director1Img from "../assets/team/ManagingDirector1.jpeg";
-import director2Img from "../assets/team/ManagingDirector2.jpeg";
 //import financedirectorImg from "../assets/team/FinanceDirector.jpeg";
 //import procurementdirectorImg from "../assets/team/ProcurementDirector.jpeg";
 // import salesheadImg from "../assets/team/SalesHead.jpeg";
@@ -43,10 +41,10 @@ export default function AboutPage() {
 
     // { name: "Ar. Priyaranjan Behera", designation: "Chief Architect", image:projectarchitectImg },
     // { name: "Er. Debasish Mohakud", designation: "Civil Engineer", image:civilengineerImg },
-    { name: "Mrs. Sasmita Nayak", designation: "Legal Advisor", image:null},
+    
      
-     {name:"Miss. Sthitimayee Mohanty", designation: "Admin", image:adminimg},
-     { name: "Er. Suryakumar", designation: "Sr. Engg.", image:null},
+     
+     
 
 
     { name: "Ar. Prabin Panda", designation: "Chief Architect", image: null },
